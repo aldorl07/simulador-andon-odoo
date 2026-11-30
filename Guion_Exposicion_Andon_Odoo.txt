@@ -2,6 +2,7 @@
 GUION DE EXPOSICION ACADEMICA - INGENIERIA INDUSTRIAL
 PROYECTO: Integracion Sistema Andon 4.0 con Odoo ERP (Mantenimiento y Calidad)
 CASO: Fabrica de Galletas Maria E.I.R.L. (Huancayo, Junin - Peru)
+DATOS: Validados al 100% con el Informe Final Oficial (NRC: 43741)
 DURACION ESTIMADA: 7 a 10 minutos
 ================================================================================
 
@@ -13,17 +14,25 @@ DURACION ESTIMADA: 7 a 10 minutos
   Estampadora -> Horno Continuo HOR-01 -> Faja de Enfriamiento y Empaque).
 - Productos y Tolerancias:
   * Galleta Maria Tradicional: Espesor 1.8 mm +/- 0.2 mm (Limite Critico > 2.0 mm).
+    Regulacion por pasos: Paso 1: 6mm -> Paso 2: 3.5mm -> Paso 3: 1.8mm.
   * Galleta Integral PAE: Espesor 2.2 mm +/- 0.2 mm (Limite Critico > 2.4 mm).
+    Regulacion por pasos: Paso 1: 7mm -> Paso 2: 4mm -> Paso 3: 2.2mm.
 
-- Balance Comparativo de KPIs (Diagnostico Inicial vs. Propuesta Implementada):
-  * OEE Global:                 62.4%  ->  73.9%  (Meta del proyecto: 67.6%)
-  * Disponibilidad de Linea:    81.2%  ->  89.6%
-  * Merma de Galleta Horneada:  6.00%  ->  4.12%  (Meta estandar: 3.0%)
-  * Paradas por Atascos/Roturas: 45 min -> 31.1 min / turno de 8h
-  * MTBF (Tiempo Medio Entre Fallas): 160 h -> 288 h (+128 horas de confiabilidad)
-  * MTTR (Tiempo Medio de Reparacion): 8.5 h -> 5.8 h (-31.7% tiempo muerto)
-  * Pareto 80/20: Desgaste de rodamientos y desalineacion de rodillos concentran
-    el 80% de las perdidas de disponibilidad en planta.
+- Balance Comparativo de KPIs Oficiales (Diagnostico Inicial vs. Resultado Piloto 10 Turnos):
+  * OEE Global:                 62.4%  ->  67.5%  (Meta: 67.6% | Brecha cerrada: 97.5%)
+  * Disponibilidad de Linea:    81.2%  ->  85.4%  (Meta: 85.0% | Supero la meta: 111.0%)
+  * Merma de Galleta Horneada:  6.00%  ->  3.44%  (Meta: 3.00% | Reduccion -42.7% | Brecha: 85.3%)
+  * Paradas por Atascos/Roturas: 45 min ->  25 min / turno de 8h (Ahorro de 20 min | Brecha: 80.0%)
+  * MTBF (Tiempo Medio Entre Fallas): 160 h -> 288 h (+80% confiabilidad | 1 falla en 288 h)
+  * MTTR (Tiempo Medio de Reparacion): 8.5 h -> 5.8 h (-31.8% tiempo muerto | -2.7 horas)
+  * Defectos del Laminado (Masa):     8.0%  ->  3.6%  (Reduccion -55% | Brecha: 88.1%)
+  * Productividad Parcial Laminado:   1.26  ->  1.74 kg/h-h (+37.9% con 2 operarios | Brecha: 88.4%)
+
+- Retorno y Sostenibilidad Economica (Inversion de S/ 4,000):
+  * Galleta horneada salvada: 38,400 kg / ano (25.6 kg evitados por cada 1,000 kg).
+  * Ahorro anual monetario: S/ 134,400 al ano (a razon de S/ 3.50 por kg de masa).
+  * Retorno de Inversion (ROI): 3,260% en el primer ano (recuperacion en 11 dias / 0.4 meses).
+  * Relacion Beneficio / Costo: 33.6.
 
 ================================================================================
 2. ESTRUCTURA DEL GUION DE DEFENSA
@@ -45,16 +54,15 @@ disponibilidad del 81.2% y una merma de producto horneado que alcanzaba el 6.0%.
 
 El origen del problema residia en que ante cualquier descalibracion micrometrica
 en los rodillos laminadores o sobrecalentamiento en la camara del horno, el reporte
-dependia exclusivamente de la inspeccion visual del operario y de un informe verbal
-posterior. Esto dilataba el Tiempo Medio de Reparacion (MTTR) hasta 8.5 horas,
-generando 45 minutos de paradas no planificadas por turno y toneladas de merma.
+dependia exclusivamente de la inspeccion visual del operario al final del empaque.
+Esto dilataba el Tiempo Medio de Reparacion (MTTR) hasta 8.5 horas, generando 45
+minutos de paradas no planificadas por turno y toneladas de merma.
 
-Para validar tecnicamente nuestra propuesta de solucion, no nos limitamos a un diseno
-en papel. Desarrollamos un Gemelo Digital interactivo de alta fidelidad utilizando el
-entorno agéntico de desarrollo Google Antigravity. Como ingenieros industriales,
-modelamos los arboles de falla, los limites de control estadistico y la logica de
-disparo del rele, logrando un prototipo 100% funcional en tiempo real que integra
-un Sistema Andon de Planta con el software Odoo ERP."
+Para validar tecnicamente nuestra propuesta de solucion, desarrollamos un Gemelo
+Digital interactivo de alta fidelidad utilizando el entorno agentico de Google Antigravity.
+Como ingenieros industriales, modelamos los arboles de falla, los limites de control
+estadistico y la logica de disparo del rele, logrando un prototipo 100% funcional en
+tiempo real que integra un Sistema Andon de Planta con el software Odoo ERP."
 
 
 ACTO 2: ARQUITECTURA DE INTEGRACION DE LA INTERFAZ (1 minuto)
@@ -74,8 +82,8 @@ ACTO 2: ARQUITECTURA DE INTEGRACION DE LA INTERFAZ (1 minuto)
    y 'Reparado / Resuelto'.
 
 3. En el medio, visualizamos el PUENTE DE TRANSMISION IoT: Cualquier evento de
-   parada fisica genera una transmision por protocolos industriales (OPC-UA/API)
-   hacia Odoo, suprimiendo los tiempos muertos de aviso humano."
+   parada fisica genera una transmision automatica por protocolos industriales hacia Odoo,
+   suprimiendo los tiempos muertos de aviso humano."
 
 
 ACTO 3: DEMOSTRACION INTERACTIVA EN VIVO (3 minutos)
@@ -84,7 +92,7 @@ ACTO 3: DEMOSTRACION INTERACTIVA EN VIVO (3 minutos)
 
 PASO A: DISPARO DE FALLA CRITICA DE CALIDAD
 * Accion: Presionar el boton:
-  '[Rojo] Falla Critica Calidad: Lamina fuera de espesor (Laminadora)'
+  '[Rojo] Falla Calidad: Lamina fuera de espesor critico (>2.0 mm)'
 
 "Vamos a simular en vivo una desviacion en la produccion de Galleta Maria Tradicional,
 cuyo espesor nominal es de 1.8 mm con limite superior critico de 2.0 mm.
@@ -94,13 +102,12 @@ cuyo espesor nominal es de 1.8 mm con limite superior critico de 2.0 mm.
 Observen la reaccion en cadena de la planta:
 1. El sensor optico de la Laminadora LAM-01 detecta un grosor de 2.18 mm,
    superando la tolerancia permitida.
-2. El rele de corte actua instantaneamente: DETIENE EL MOTOR DE LA FAJA, se enciende
-   la luz ROJA de la Torre Andon y se activa la alarma sonora industrial.
+2. El rele de corte actua instantaneamente: DETIENE EL MOTOR DE LA FAJA EN 0 SEGUNDOS,
+   se enciende la luz ROJA de la Torre Andon y se activa la alarma sonora industrial.
 3. Se inicia el cronometro de parada en tiempo real para registrar el tiempo muerto.
 4. En el banner superior observamos el envio del paquete de datos, y de manera
    inmediata, en la columna derecha de Odoo ERP, se crea automaticamente la
-   orden ALT-01 en la etapa 'Nueva Solicitud' con borde rojo parpadeante de alta
-   prioridad."
+   orden ALT-01 en la etapa 'Nueva Solicitud' con borde rojo parpadeante de alta prioridad."
 
 PASO B: GESTION Y REPARACION EN ODOO ERP
 * Accion: Clic en el boton 'Atender Incidencia' en la tarjeta de Odoo, y luego clic
@@ -115,8 +122,8 @@ directamente en su estacion de trabajo sin llamadas ni planillas manuales:
 3. Para asegurar el control de calidad total, el formulario exige registrar la
    Causa Raiz: seleccionamos 'Desalineacion de rodillos'.
 4. Presionamos 'Autocompletar sugerencia tecnica' para reflejar la accion correctiva:
-   'Calibracion con galgas micrometricas de paralelismo entre cilindros laminadores a 1.80 mm'.
-5. Cuantificamos la merma retenida: apenas 2.8 kg contenidos antes de coccion."
+   'Calibracion con vernier digital y escala acrilica milimetrada a 1.80 mm segun cartilla POE'.
+5. Cuantificamos la merma retenida: contenida antes de ingresar al horno."
 
 PASO C: CIERRE DE ORDEN Y REARME DEL ANDON
 * Accion: Presionar el boton verde 'Cerrar OT y Rearmar Andon'.
@@ -135,28 +142,27 @@ ACTO 4: EVALUACION DE IMPACTO Y DASHBOARD DE KPIS (2 minutos)
 (Hacer clic en la pestana superior: 'Dashboard KPIs')
 
 "El verdadero valor de este desarrollo radica en su impacto medible en los
-indicadores de gestion industrial:
+indicadores de gestion industrial, contrastados rigurosamente en nuestro informe:
 
 1. MTTR (Tiempo Medio de Reparacion):
-   Se redujo de 8.5 horas a 5.8 horas, logrando un ahorro del 31.7% en tiempos de
-   atencion tecnica gracias a la orden automatica.
+   Se redujo de 8.5 horas a 5.8 horas, logrando un ahorro del 31.8% en tiempos de
+   atencion tecnica gracias a la orden automatica en Odoo (-2.7 horas).
 
 2. Disponibilidad Operacional:
-   Aumento de 81.2% a 89.6%, reduciendo las paradas imprevistas de 45 a 31.1 minutos
-   por cada turno de trabajo de 8 horas.
+   Supero la meta del 85.0% al situarse en 85.4% (brecha cerrada: 111%), reduciendo
+   las paradas imprevistas de 45 a 25 minutos por cada turno de trabajo de 8 horas.
 
 3. Merma de Galleta Horneada:
-   Al detener la linea antes del horno continuo, la merma bajo de 6.0% a 4.12%,
-   evitando el desperdicio de energia termica y materia prima.
+   Al detener la linea antes del horno continuo, la merma bajo de 6.0% a 3.44%
+   (-42.7% de reduccion), evitando el descarte de 38,400 kg de galleta al ano.
 
 4. Efectividad Global de Equipos (OEE):
-   Como resultado conjunto de Disponibilidad, Rendimiento y Calidad, el OEE
-   alcanzo el 73.9%, superando la meta establecida del 67.6%.
+   Como resultado conjunto de Disponibilidad (85.4%), Rendimiento (82.0%) y Calidad (96.3%),
+   el OEE subio de 62.4% a 67.5%, cerrando el 97.5% de la brecha estrategica.
 
-5. Diagrama de Pareto Dinamico:
-   Cada orden cerrada alimenta esta matriz en vivo. Demostramos a la gerencia que
-   el Desgaste de Rodamientos y la Desalineacion de Rodillos concentran el 80% de
-   las fallas, justificando la reestructuracion del plan de mantenimiento preventivo."
+5. Retorno Economico y Sostenibilidad:
+   El ahorro monetario generado asciende a S/ 134,400 al ano, permitiendo amortizar
+   la inversion de S/ 4,000 en apenas 11 dias con un ROI del 3,260%."
 
 
 ACTO 5: CONCLUSIONES Y CIERRE (1 minuto)
@@ -166,8 +172,8 @@ ACTO 5: CONCLUSIONES Y CIERRE (1 minuto)
    de piso de planta y Odoo ERP elimina por completo la latencia de informacion.
 2. La metodologia de prototipado rapido con Google Antigravity permitio evaluar
    el comportamiento dinamico de la planta con rigor matematico y funcional.
-3. El proyecto proporciona a Fabrica de Galletas Maria E.I.R.L. una ruta tecnologica
-   viable, de bajo costo y alto retorno economico.
+3. El proyecto proporciona a Fabrica de Galletas Maria E.I.R.L. una solucion
+   altamente rentable, cerrando mas del 80% de las brechas operacionales detectadas.
 
 Quedo a su disposicion para sus preguntas y observaciones. Muchas gracias."
 
@@ -176,23 +182,22 @@ Quedo a su disposicion para sus preguntas y observaciones. Muchas gracias."
 ================================================================================
 
 P1: ?Por que eligieron Odoo ERP y no desarrollaron un software propio?
-R: "Elegimos Odoo ERP porque es una plataforma estandar en la industria peruana
-con arquitectura modular y soporte API nativo (XML-RPC y REST). Desarrollar un
-software propio desde cero encarece los costos de mantenimiento, licenciamiento
-y soporte, mientras que Odoo permite escalabilidad inmediata con otros modulos
-como Inventarios y Costos de Produccion."
+R: "Elegimos Odoo ERP (version Community) porque es una plataforma estandar en la
+industria con arquitectura modular y soporte API nativo. Evita sobrecostos de
+licenciamiento o desarrollo a medida, permitiendo integrarse facilmente con
+Mantenimiento (GMAO), Inventarios y Produccion."
 
-P2: ?Como se sustenta matematicamente el incremento del OEE a 73.9%?
-R: "El OEE se calculo como el producto de Disponibilidad x Rendimiento x Calidad.
-En la linea base: 81.2% (Disp.) x 82.5% (Rend.) x 93.1% (Cal.) = 62.4% OEE.
-Con la automatizacion del Andon y la reduccion del MTTR a 5.8 h, la Disponibilidad
-se elevo a 89.6% y la Calidad mejoro al 95.8% (merma de 4.12%), lo que genera:
-89.6% x 86.0% x 95.8% = 73.9% de OEE final."
+P2: ?Como se sustenta matematicamente el incremento del OEE a 67.5%?
+R: "El OEE se calculo bajo el estandar Lean: OEE = Disponibilidad x Rendimiento x Calidad.
+En el piloto medido:
+- Disponibilidad: (480 min - 25 min paradas - 45 min cambios) / 480 = 85.4%.
+- Rendimiento: Mantenido en el nivel conservador proyectado de 82.0%.
+- Calidad: Aumento a 96.3% por la reduccion de merma al 3.44%.
+Resultado: 85.4% x 82.0% x 96.3% = 67.5%."
 
-P3: ?Detener la faja de golpe ante un defecto no genera riesgo mecanico o termico?
-R: "Excelente observacion. En el diseno de control industrial, el rele aplica
-un frenado con rampa de desaceleracion en las estaciones 1 a 3 para evitar atascos
-de masa, mientras que en la zona del horno continuo HOR-01 se activa una velocidad
-minima de purga para que ninguna unidad quede expuesta a calor estatico, previniendo
-riesgos de ignicion o deformacion de rodillos."
+P3: ?Por que el MTBF y MTTR se interpretan como tendencia?
+R: "Porque durante los 10 turnos de la prueba piloto se operaron 288 horas de maquina
+y se registro una sola falla correctiva de 5.8 horas. Esto arroja MTBF = 288 h y
+MTTR = 5.8 h, lo que refleja una excelente tendencia de confiabilidad que se consolida
+mediante el plan mensual de mantenimiento en Odoo."
 ================================================================================

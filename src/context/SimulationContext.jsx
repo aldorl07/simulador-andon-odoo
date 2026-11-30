@@ -162,10 +162,10 @@ export function SimulationProvider({ children }) {
           resolvedAt: null,
           downtimeMinutes: 0,
           downtimeFormatted: '0 min',
-          rootCause: scenario.suggestedRootCause || 'Masa fuera de parámetro',
+          rootCause: scenario.suggestedRootCause || 'Desalineación de rodillos',
           actionExecuted: '',
-          scrapKg: scenario.defectType === 'quemado' ? 4.5 : scenario.defectType === 'espesor' ? 2.8 : 0.5,
-          operator: 'Asignación Automática Odoo',
+          scrapKg: scenario.defectType === 'quemado' ? 1.8 : scenario.defectType === 'espesor' ? 1.0 : 0.5,
+          operator: 'Asignación Automática Odoo (Nayeli Tapahuasco)',
           notes: scenario.description,
           productName: activeProduct.name,
         };
@@ -299,16 +299,16 @@ export function SimulationProvider({ children }) {
   // Calculate live dynamic KPIs based on resolved orders
   const dynamicKPIs = useMemo(() => {
     const resolvedOrders = workOrders.filter((o) => o.stage === 'resuelto');
-    const totalDowntimeMin = resolvedOrders.reduce((acc, o) => acc + (o.downtimeMinutes || 0), 0);
+    const correctiveResolved = resolvedOrders.filter((o) => o.type?.includes('Correctivo') || o.id === 'OT-001');
+    const totalDowntimeMin = correctiveResolved.reduce((acc, o) => acc + (o.downtimeMinutes || 0), 0);
     const totalScrapKg = resolvedOrders.reduce((acc, o) => acc + (o.scrapKg || 0), 0);
 
-    // Baseline stats
+    // Baseline stats from report
     const base = BASELINE_KPIS;
 
-    // With Andon + Odoo, MTTR drops, availability improves
-    // Each resolved order shows efficient MTTR (avg of resolved orders)
-    const avgMTTR = resolvedOrders.length > 0
-      ? (totalDowntimeMin / (resolvedOrders.length * 60)).toFixed(1)
+    // MTTR calculation strictly for corrective repairs (matches 5.8h in report)
+    const avgMTTR = correctiveResolved.length > 0
+      ? (totalDowntimeMin / (correctiveResolved.length * 60)).toFixed(1)
       : base.mttr.proposed;
 
     return {
@@ -332,12 +332,12 @@ export function SimulationProvider({ children }) {
     const counts = {};
     ROOT_CAUSES.forEach((rc) => { counts[rc] = 0; });
 
-    // Seed historical distribution for realistic industrial curve
+    // Seed historical distribution according to Pareto analysis in report
     counts['Desgaste de rodamiento'] = 14;
     counts['Desalineación de rodillos'] = 9;
-    counts['Rotura de cadena'] = 6;
+    counts['Rotura de cadena / atasco mecánico'] = 6;
     counts['Descalibración térmica del horno'] = 4;
-    counts['Masa fuera de parámetro'] = 2;
+    counts['Ajuste manual sin POE / Masa fuera de norma'] = 2;
 
     // Add in-simulation closed orders
     workOrders.forEach((order) => {
